@@ -16,3 +16,8 @@ test("should decode braille 'c'", () => {
   const result = brailleToBase64("100100");
   assert.strictEqual(result, "c");
 });
+
+test("should decode number 1", () => {
+  const result = brailleToBase64("001111100000");
+  assert.strictEqual(result, "1");
+});
