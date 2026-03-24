@@ -21,3 +21,20 @@ test("should decode number 1", () => {
   const result = brailleToBase64("001111100000");
   assert.strictEqual(result, "1");
 });
+
+test("should decode numbers 1-9", () => {
+  const input =
+    "001111" + // number sign
+    "100000" + // a → 1
+    "110000" + // b → 2
+    "100100" + // c → 3
+    "100110" + // d → 4
+    "100010" + // e → 5
+    "110100" + // f → 6
+    "110110" + // g → 7
+    "110010" + // h → 8
+    "010100"; // i → 9
+
+  const result = brailleToBase64(input);
+  assert.strictEqual(result, "123456789");
+});
