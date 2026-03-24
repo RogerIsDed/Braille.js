@@ -38,3 +38,14 @@ test("should decode numbers 1-9", () => {
   const result = brailleToBase64(input);
   assert.strictEqual(result, "123456789");
 });
+
+test("should decode multiple numbers in sequence", () => {
+  const input =
+    "001111" + // number sign
+    "100000" + // 1
+    "110000" + // 2
+    "100100"; // 3
+
+  const result = brailleToBase64(input);
+  assert.strictEqual(result, "123");
+});
