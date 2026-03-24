@@ -71,3 +71,15 @@ test("should decode capital letter A", () => {
   const result = brailleToBase64(input);
   assert.strictEqual(result, "A");
 });
+
+test("should decode punctuation", () => {
+  const input =
+    "100000" + // a
+    "010000" + // ,
+    "000000" + // space
+    "100000" + // a
+    "010011"; // .
+
+  const result = brailleToBase64(input);
+  assert.strictEqual(result, "a, a.");
+});
