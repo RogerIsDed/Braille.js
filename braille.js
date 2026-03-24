@@ -9,6 +9,7 @@ export function brailleToBase64(input) {
     110110: "g",
     110010: "h",
     "010100": "i",
+    "000000": " ",
   };
 
   const numberMap = {
@@ -36,8 +37,16 @@ export function brailleToBase64(input) {
 
     let letter = brailleMap[chunk];
 
-    if (numberMode && letter) {
-      result += numberMap[letter];
+    if (numberMode) {
+      if (letter === " ") {
+        result += " ";
+        numberMode = false;
+      } else if (numberMap[letter]) {
+        result += numberMap[letter];
+      } else {
+        result += letter;
+        numberMode = false;
+      }
     } else {
       result += letter;
     }

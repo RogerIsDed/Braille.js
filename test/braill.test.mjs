@@ -49,3 +49,16 @@ test("should decode multiple numbers in sequence", () => {
   const result = brailleToBase64(input);
   assert.strictEqual(result, "123");
 });
+
+test("should decode letters after numbers when separated", () => {
+  const input =
+    "001111" + // number sign
+    "100000" + // 1
+    "110000" + // 2
+    "100100" + // 3
+    "000000" + // space (acts as separator)
+    "100000"; // a
+
+  const result = brailleToBase64(input);
+  assert.strictEqual(result, "123 a");
+});
