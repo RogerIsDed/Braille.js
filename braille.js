@@ -6,4 +6,8 @@ export function brailleToBase64(input) {
   if (input === "110000") {
     return "b";
   }
+
+  if (input === "100100") {
+    return "c";
+  }
 }
