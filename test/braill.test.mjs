@@ -62,3 +62,12 @@ test("should decode letters after numbers when separated", () => {
   const result = brailleToBase64(input);
   assert.strictEqual(result, "123 a");
 });
+
+test("should decode capital letter A", () => {
+  const input =
+    "000001" + // capital indicator
+    "100000"; // a
+
+  const result = brailleToBase64(input);
+  assert.strictEqual(result, "A");
+});

@@ -9,7 +9,8 @@ export function brailleToBase64(input) {
     110110: "g",
     110010: "h",
     "010100": "i",
-    "000000": " ",
+    "010110": "j",
+    "000000": " ", // space
   };
 
   const numberMap = {
@@ -22,10 +23,12 @@ export function brailleToBase64(input) {
     g: "7",
     h: "8",
     i: "9",
+    j: "0",
   };
 
   let result = "";
   let numberMode = false;
+  let capitalMode = false;
 
   for (let i = 0; i < input.length; i += 6) {
     const chunk = input.slice(i, i + 6);
@@ -35,18 +38,33 @@ export function brailleToBase64(input) {
       continue;
     }
 
+    if (chunk === "000001") {
+      capitalMode = true;
+      continue;
+    }
+
     let letter = brailleMap[chunk];
+
+    if (!letter) continue;
 
     if (numberMode) {
       if (letter === " ") {
         result += " ";
         numberMode = false;
-      } else if (numberMap[letter]) {
-        result += numberMap[letter];
-      } else {
-        result += letter;
-        numberMode = false;
+        continue;
       }
+
+      if (numberMap[letter]) {
+        result += numberMap[letter];
+        continue;
+      }
+
+      numberMode = false;
+    }
+
+    if (capitalMode) {
+      result += letter.toUpperCase();
+      capitalMode = false;
     } else {
       result += letter;
     }
