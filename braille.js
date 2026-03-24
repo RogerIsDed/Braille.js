@@ -38,6 +38,7 @@ export function brailleToBase64(input) {
     "010010": ":", // colon
     "011000": ";", // semicolon
     "001001": "-", // hyphen
+    "001100": "/", // slash
   };
 
   const numberMap = {
@@ -72,7 +73,10 @@ export function brailleToBase64(input) {
 
     let letter = brailleMap[chunk];
 
-    if (!letter) continue;
+if (!letter) {
+  console.log("Unknown chunk:", chunk);
+  continue;
+}
 
     if (numberMode) {
       if (letter === " ") {
