@@ -1,13 +1,9 @@
 export function brailleToBase64(input) {
-  if (input === "100000") {
-    return "a";
-  }
+  const brailleMap = {
+    100000: "a",
+    110000: "b",
+    100100: "c",
+  };
 
-  if (input === "110000") {
-    return "b";
-  }
-
-  if (input === "100100") {
-    return "c";
-  }
+  return brailleMap[input];
 }
