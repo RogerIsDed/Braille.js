@@ -45,13 +45,11 @@ export function brailleToBase64(input) {
   for (let i = 0; i < input.length; i += 6) {
     const chunk = input.slice(i, i + 6);
 
-    // Capital indicator
     if (chunk === "000001") {
       capitalMode = true;
       continue;
     }
 
-    // ❗ IGNORE 001111 completely
     if (chunk === "001111") {
       continue;
     }

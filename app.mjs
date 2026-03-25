@@ -4,7 +4,6 @@ import { rotDecode } from "./rot.js";
 
 const data = fs.readFileSync("data.txt", "utf-8");
 
-// Remove ONLY newlines, keep structure
 const cleaned = data.replace(/\n/g, "").trim();
 
 if (cleaned.length % 6 !== 0) {
